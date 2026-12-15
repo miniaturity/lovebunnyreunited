@@ -1,0 +1,48 @@
+export type MoveName = "u" | "d" | "l" | "r"
+export type Move = -1 | 0 | 1
+
+export type GameStatus = "playing" | "won" | "menu"
+
+export type EntityType = "bunny_a" | "bunny_b" | "carrot" | "bees" | "bird"
+
+export type Direction = "left" | "right"
+export type Position = { x: number, y: number }
+
+/**
+ *  @param 1 - Matched tile must **match** current tile.
+ * @param 0 - Matched tile must **not** match current tile.
+ * @param null - Matched tile can be **any** tile.
+ * @param string - Matched tile must be of id **string** 
+ */
+export type Match = 
+    | 1 
+    | 0 
+    | null 
+    | string;
+
+export type Rotation = 0 | 90 | 180 | 270;
+
+export interface ITileRule {
+    /**
+     * The match pattern for this tile rule to be true,
+     * strictly in the following order:
+     * 
+     * **[N, NE, E, SE, S, SW, W, NW]**
+     */
+    pattern: Match[];
+    sprite: Position[];
+    frameDuration?: number;
+    rotations?: boolean;
+    mirrorX? :boolean;
+    initRotation?: Rotation;
+}
+
+export interface SpriteResult {
+    x: number;
+    y: number;
+    rotation: Rotation;
+    flipX: boolean;
+}
+
+
+
