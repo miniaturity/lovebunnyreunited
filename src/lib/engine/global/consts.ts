@@ -9,8 +9,10 @@ export const MOVE_REGISTRY: Record<MoveName, { x: Move, y: Move }> = {
 
 export const CARDINAL_DIRS: readonly [number, number][] = [
     [-1, 0],
-    [0, -1]
-]
+    [1, 0],
+    [0, -1],
+    [0, 1]
+];
 
 export const NEIGHBOR_OFFSETS = [
 	{ x: 0, y: -1 }, { x: 1, y: -1 },
