@@ -4,6 +4,9 @@ export type Move = -1 | 0 | 1
 export type GameStatus = "playing" | "won" | "menu"
 
 export type EntityType = "bunny_a" | "bunny_b" | "carrot" | "bees" | "bird"
+export type BunnyId = "bunny_a" | "bunny_b"
+export type FearType = "bees" | "bird"
+export type BuildTool = "bridge" | "wall" | "break"
 
 export type Direction = "left" | "right"
 export type Position = { x: number, y: number }
@@ -44,5 +47,22 @@ export interface SpriteResult {
     flipX: boolean;
 }
 
+export interface Materials {
+    bridges: number;
+    walls: number;
+}
 
+export interface FearPlacement {
+    type: FearType;
+    pos: Position;
+}
 
+export interface LevelData {
+    title: string;
+    board: number[][];
+    a: Position;
+    b: Position;
+    carrots: Position[];
+    fears: FearPlacement[];
+    materials: Materials;
+}

@@ -1,4 +1,4 @@
-import type { Move, MoveName } from "./types";
+import type { BunnyId, FearType, Move, MoveName, Position } from "./types";
 
 export const MOVE_REGISTRY: Record<MoveName, { x: Move, y: Move }> = {
     "u": { x: 0, y: -1 },
@@ -7,11 +7,11 @@ export const MOVE_REGISTRY: Record<MoveName, { x: Move, y: Move }> = {
     "r": { x: 1, y: 0 }
 }
 
-export const CARDINAL_DIRS: readonly [number, number][] = [
-    [-1, 0],
-    [1, 0],
-    [0, -1],
-    [0, 1]
+export const CARDINAL_DIRS: readonly Position[] = [
+    { x: 0, y: -1 },
+    { x: 1, y: 0 },
+    { x: 0, y: 1 },
+    { x: -1, y: 0 }
 ];
 
 export const NEIGHBOR_OFFSETS = [
@@ -21,7 +21,17 @@ export const NEIGHBOR_OFFSETS = [
 	{ x: -1, y: 0 }, { x: -1, y: -1 }
 ];
 
+export const BUNNY_FEARS: Record<BunnyId, readonly FearType[]> = {
+    bunny_a: ["bees"],
+    bunny_b: ["bird"]
+};
+
 export const TILE_SIZE = 16;
+export const BOARD_BORDER = 2;
+export const MIN_BOARD_SIZE = 3;
+export const MAX_BOARD_SIZE = 20;
+
+export const STEP_MS = 180;
+export const TWEEN_MS = 140;
 
 export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
