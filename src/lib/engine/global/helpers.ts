@@ -26,3 +26,7 @@ export function flipX(arr: Match[]): Match[] {
         arr[1], 
     ];
 }
+
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max);
+}

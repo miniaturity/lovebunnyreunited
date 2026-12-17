@@ -16,6 +16,8 @@ export abstract class Tile {
     get occupant() { return this._occupant; }
     set occupant(o: Entity | null) { this._occupant = o; }
 
+    get blocksSight(): boolean { return !this.isPassable && this._name !== "water"; }
+
     onLand?(e: EntityType, pos: Position, game: Game): void;
     onMove?(game: Game): void;
     tick?(game: Game): void;

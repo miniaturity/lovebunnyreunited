@@ -34,4 +34,6 @@ export const MAX_BOARD_SIZE = 20;
 export const STEP_MS = 180;
 export const TWEEN_MS = 140;
 
+export const WAVE_COUNT = 24;
+
 export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

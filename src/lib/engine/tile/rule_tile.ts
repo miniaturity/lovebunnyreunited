@@ -1,6 +1,6 @@
 import { NEIGHBOR_OFFSETS } from "../global/consts";
 import { flipX, rotate90 } from "../global/helpers";
-import type { ITileRule, Match, Position, Rotation, SpriteResult } from "../global/types";
+import type { ITileRule, Match, Rotation, SpriteResult } from "../global/types";
 import type { Game } from "../state/game.svelte";
 import { AnimatedTile } from "./animated_tile";
 import type { Tile } from "./tile";
@@ -16,7 +16,6 @@ export abstract class RuleTile extends AnimatedTile {
 
             for (const perm of permutations) {
                 if (this.checkMatch(perm.pattern, neighbors)) {
-                    // calculate which frame in the animation sequence to display
                     const coord = this.getAnimatedFrame(rule.sprite, timestamp, rule.frameDuration ?? this.defaultFrameDuration);
 
                     return {
@@ -42,8 +41,8 @@ export abstract class RuleTile extends AnimatedTile {
         const maxRotations = rule.rotations ? 4 : 1;
 
         for (let r = 0; r < maxRotations; r++) {
-            results.push({ pattern: currentPattern, angle: currentAngle, flipped: true })
-        
+            results.push({ pattern: currentPattern, angle: currentAngle, flipped: false });
+
             if (rule.mirrorX) {
                 results.push({ pattern: flipX(currentPattern), angle: currentAngle, flipped: true });
             }
