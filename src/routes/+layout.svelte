@@ -36,5 +36,9 @@
 	:global(*) {
 		font-family: "Halogen";
 	}
+
+	:global(button) {
+		pointer-events: all;
+	}
 </style>
 

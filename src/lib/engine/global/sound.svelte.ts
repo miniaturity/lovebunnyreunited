@@ -4,10 +4,17 @@ import { clamp } from "./helpers";
 const SOUND_FOLDER = "/sound/";
 
 export class SoundManager {
+    protected readyFiles: Set<string> = new Set();
     protected registry: SvelteMap<string, HTMLAudioElement> = new SvelteMap();
+    protected preloadedFiles: Set<string> = new Set();
+
     readyCount = $state<number>(0);
-    ready = $derived(this.registry.size >= this.readyCount);
+    ready = $derived(
+        this.registry.size > 0 && this.readyCount >= this.registry.size
+    );
     masterVolume = $state<number>(0.5);
+    protected previousVolume = 0.5;
+
     needsUserInteraction = $state<boolean>(true);
     muted = $derived(this.masterVolume === 0);
 
@@ -30,11 +37,18 @@ export class SoundManager {
     onInteract() { this.needsUserInteraction = false; }
 
     register(file: string, preload: boolean = true): void {
-        const audio = new Audio(SOUND_FOLDER + file);
-        this.registry.set(file, audio);
+        if (this.registry.has(file)) {
+            if (preload) this.preload(file);
+            return;
+        }
 
-        if (preload)
+        const audio = new Audio(SOUND_FOLDER + file);
+        audio.volume = this.masterVolume;
+        this.registry.set(file, audio);
+        
+        if (preload) 
             this.preload(file);
+        
     }
 
 
@@ -54,30 +68,56 @@ export class SoundManager {
             return;
         }
 
-        audio.play();
+        const instance = audio.cloneNode(true) as HTMLAudioElement;
+        instance.volume = this.masterVolume;
+
+        instance.play().catch((err) => {
+            console.warn(`Playback failed for ${file}:`, err);
+        });
     }
 
     clear() {
+        for (const audio of this.registry.values()) {
+            audio.pause();
+            audio.src = "";
+        }
+        
         this.registry.clear();
+        this.readyFiles.clear();
+        
     }
 
     setVolume(volume: number) {
-        this.masterVolume = clamp(volume, 0, 1);
+        const clamped = clamp(volume, 0, 1);
+        this.masterVolume = clamped;
+        if (clamped > 0) {
+            this.previousVolume = clamped;
+        }
         this.onVolumeChange();
     }
 
-    toggleMute() { 
-        this.masterVolume = this.masterVolume === 0 
-            ? 1 
-            : 0; 
-        
-        this.onVolumeChange(); 
+    toggleMute() {
+        if (this.masterVolume === 0) {
+            this.masterVolume = this.previousVolume > 0 ? this.previousVolume : 0.5;
+        } else {
+            this.previousVolume = this.masterVolume;
+            this.masterVolume = 0;
+        }
+
+        this.onVolumeChange();
     }
 
     private onVolumeChange() {
-        for (const file of this.registry.entries()) {
-            const audio = file[1];
-            audio.volume = this.masterVolume;
+        for (const file of this.registry.values()) {
+            file.volume = this.masterVolume;
         }
+    }
+
+    protected markReady(file: string) {
+        if (!this.registry.has(file) || this.readyFiles.has(file))
+            return;
+
+        this.readyFiles.add(file);
+        this.readyCount = this.readyFiles.size;
     }
 }

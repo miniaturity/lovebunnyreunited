@@ -11,7 +11,7 @@
     <div class="play">
         <Hud
             game={gm.game}
-            label={`${gm.level + 1}/${gm.levels.length} · ${gm.game.level.title}`}
+            label={`${gm.level + 1}/${gm.levels.length} - ${gm.game.level.title}`}
             tool={gm.tool}
             canAdvance={!!gm.canAdvance}
             hasNext={gm.hasNext}

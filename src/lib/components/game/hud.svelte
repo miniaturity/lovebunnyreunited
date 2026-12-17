@@ -4,7 +4,6 @@
     import type { Game } from "#lib/engine/state/game.svelte.ts";
     import carrot_start from "#lib/assets/images/carrot-start.png";
     import carrot_end from "#lib/assets/images/carrot-end.png";
-    import { LEVELS } from "#lib/engine/level/levels.ts";
 
 
     let {
@@ -35,29 +34,12 @@
     const hasMaterials = $derived(game.level.materials.bridges + game.level.materials.walls > 0);
     const locked = $derived(game.busy || game.status !== "playing");
 
-    const title = "bunniesin.love: reunited";
 </script>
 
 <header class="title-carrot">
-    <div class="title">
-        {#each title as char, i}
-            <span 
-                class="tchar"
-                style={`
-                    --index: ${i};
-                    --col: #fff;
-                    --col2: var(--l-carrot);
-                `}
-            >
-                {char}
-            </span>
-        {/each}
-    </div>
 
     {#if gameManager.game}
-        {@const i_level = gameManager.level}
-        {@const level = LEVELS[i_level]}
-        {@const title = level.title}
+      
         <div class="subtitle">
             <div class="level">
                 <div class="carrot-start">
@@ -65,7 +47,7 @@
                 </div>
 
                 <div class="level-text">
-                    {#each title as char, i}
+                    {#each label as char, i}
                         <span 
                             class="char"
                             style={`--index: ${i}`}
@@ -125,12 +107,6 @@
         font-family: "Halogen";
     }
 
-    .title {
-        color: #fff;
-        font-size: clamp(2rem, 4vw, 3rem);
-        font-family: "Halogen";
-    }
-
     .carrot-start, .carrot-end {
         width: 100%; height: 100%;
     }
@@ -162,6 +138,8 @@
                 white-space: nowrap;
                 background-color: var(--carrot-orange);
                 padding: 8px;
+                text-align: center;
+                line-height: 1.5;
 
                 & span {
                     transition: opacity 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -196,11 +174,6 @@
         pointer-events: none;
     }
 
-    .tchar {
-        display: inline-block;
-        animation: letterfloat_title 3s ease-in-out infinite;
-        animation-delay: calc(0.2s * var(--index));
-    }
 
     @keyframes letterfloat_title {
         0% {
