@@ -2,7 +2,7 @@
     import { BOARD_BORDER, TILE_SIZE } from "#lib/engine/global/consts.ts";
     import type { LevelData, Position } from "#lib/engine/global/types.ts";
     import {
-        SCALE, drawCellOutline, drawCharacter, drawFear, drawGrid, drawTile, prepare
+        SCALE, drawCellOutline, drawCharacter, drawGrid, drawTile, prepare
     } from "#lib/engine/render/draw.ts";
     import type { Game } from "#lib/engine/state/game.svelte.ts";
     import { getTile, mapToBoard } from "#lib/engine/tile/board.ts";
@@ -58,10 +58,7 @@
             if (hovered) drawCellOutline(ctx, hovered.x + BOARD_BORDER, hovered.y + BOARD_BORDER, "#fff");
 
             const at = (p: Position) => ({ x: p.x + BOARD_BORDER, y: p.y + BOARD_BORDER });
-            for (const fear of level.fears) {
-                const p = at(fear.pos);
-                drawFear(ctx, characterSheet, fear.type, p.x, p.y, t);
-            }
+
             for (const carrot of level.carrots) {
                 const p = at(carrot);
                 drawCharacter(ctx, characterSheet, 4, p.x, p.y, t);

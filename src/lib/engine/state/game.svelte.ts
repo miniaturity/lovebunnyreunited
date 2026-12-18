@@ -40,7 +40,7 @@ export class Game {
     }
     
     public onPlay() {
-        soundManager.play("bgm_evening_song_waapp.mp3");
+        
     }
 
     public bunny(id: BunnyId) {

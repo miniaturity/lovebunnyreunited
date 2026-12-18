@@ -1,5 +1,5 @@
 import { BOARD_BORDER, TILE_SIZE, TWEEN_MS } from "../global/consts";
-import type { FearType, Position, SpriteResult } from "../global/types";
+import type { FearType, HoverIndicatorType, Position, SpriteResult } from "../global/types";
 import type { Game } from "../state/game.svelte";
 import type { Tile } from "../tile/tile";
 
@@ -12,12 +12,13 @@ const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
 const INDICATOR_MAIN = 0;
 const INDICATOR_AUX = 1;
 
+const INDICATOR_HOVER_1 = 0;
+const INDICATOR_HOVER_2 = 1;
+
 export const SCALE = 4;
 const IDLE_FRAME_MS = 400;
 
-// TODO
 export const FEAR_ROWS: Record<FearType, number> = { bees: 5, bird: 6 };
-const FEAR_COLORS: Record<FearType, string> = { bees: "#f5c518", bird: "#6a4cc2" };
 
 export function prepare(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) {
     ctx.resetTransform();
@@ -68,9 +69,12 @@ export function drawCharacter(
     x: number,
     y: number,
     t: number,
-    flip = false
+    flip = false,
+    overrideFrame?: number
 ) {
-    const frame = Math.floor(t / IDLE_FRAME_MS) % 2;
+    let frame = Math.floor(t / IDLE_FRAME_MS) % 2;
+
+    if (overrideFrame) frame = overrideFrame;
 
     ctx.save();
     ctx.translate(x * TILE_SIZE + TILE_SIZE / 2, y * TILE_SIZE + TILE_SIZE / 2);
@@ -137,31 +141,37 @@ export function drawFearZone(
     ctx.restore(); 
 }
 
-export function drawFear(
-    ctx: CanvasRenderingContext2D,
-    sheet: HTMLImageElement,
-    type: FearType,
-    x: number,
-    y: number,
-    t: number
-) {
-    const row = FEAR_ROWS[type];
-    if (sheet.naturalHeight >= (row + 1) * TILE_SIZE) {
-        drawCharacter(ctx, sheet, row, x, y, t);
-        return;
-    }
-
-    ctx.fillStyle = FEAR_COLORS[type];
-    ctx.beginPath();
-    ctx.arc(x * TILE_SIZE + TILE_SIZE / 2, y * TILE_SIZE + TILE_SIZE / 2, 5, 0, Math.PI * 2);
-    ctx.fill();
-}
-
 export function drawAfraid(ctx: CanvasRenderingContext2D, x: number, y: number) {
     ctx.fillStyle = "#c20202";
     ctx.font = "bold 8px monospace";
     ctx.textAlign = "center";
     ctx.fillText("!", x * TILE_SIZE + TILE_SIZE / 2, y * TILE_SIZE + 2);
+}
+
+const HOVER_INDICATOR_REGISTRY: Record<HoverIndicatorType, number> = {
+    "normal": 1,
+    "bad": 2,
+    "build": 3,
+    "hovering_build": 4
+}
+
+export function drawHoverIndicator(
+    ctx: CanvasRenderingContext2D,
+    type: HoverIndicatorType, 
+    index: number,
+    sheet: HTMLImageElement, 
+    x: number, 
+    y: number,
+    cols: number,
+    rows: number
+) {
+    if (y < BOARD_BORDER || y >= rows + BOARD_BORDER) return;
+    if (x < BOARD_BORDER || x >= cols + BOARD_BORDER) return;
+    ctx.drawImage(
+        sheet,
+        index * TILE_SIZE, HOVER_INDICATOR_REGISTRY[type] * TILE_SIZE, TILE_SIZE, TILE_SIZE,
+        x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE
+    )
 }
 
 export function drawCellOutline(ctx: CanvasRenderingContext2D, x: number, y: number, color: string) {

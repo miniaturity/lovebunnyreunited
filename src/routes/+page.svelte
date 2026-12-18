@@ -6,6 +6,8 @@
     import { loadSheets, type Sheets } from "#lib/engine/render/sheets.ts";
     import { WAVE_COUNT } from "#lib/engine/global/consts.ts";
     import wave from "#lib/assets/images/wave.gif";
+    import TitleScreen from "#lib/components/game/titleScreen.svelte";
+    import { soundManager } from "#lib/engine/global/sound.svelte.ts";
 
     let sheets = $state<Sheets>();
 
@@ -34,11 +36,23 @@
                 window.removeEventListener("resize", gameManager.updateTileDisplaySize);
             }
         }
-    })
+    });
+
+    let interacted = $state<boolean>(false);
+
+    function onInteract() {
+        gameManager.onInteract();
+        interacted = true;
+    }
 </script>
 
+
+<TitleScreen onclick={onInteract} {interacted} />
+
+
+
 <main>
-    {#if sheets && gameManager.loaded}
+    {#if sheets && gameManager.loaded && interacted}
         <PlayView {sheets} />
     {/if}
     <a class="btn light editor-link" href="/editor">editor</a>

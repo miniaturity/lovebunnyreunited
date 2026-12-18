@@ -1,13 +1,15 @@
 <script lang="ts">
     import { FEAR_RADIUS, FEAR_RETRACT_MS, FEAR_SPREAD_MS, TILE_SIZE, BOARD_BORDER } from "#lib/engine/global/consts.ts";
     import type { FearEntity } from "#lib/engine/entity/entity.ts";    
-    import type { BuildTool, BunnyId, Position } from "#lib/engine/global/types.ts";
+    import type { BuildTool, BunnyId, HoverIndicatorType, Position } from "#lib/engine/global/types.ts";
     import {
-        SCALE, createTweener, drawAfraid, drawCellOutline, drawCharacter, drawFear, drawFearZone,
-        drawGrid, drawPath, drawTile, prepare
+        FEAR_ROWS,
+        SCALE, createTweener, drawAfraid, drawCharacter, drawFearZone,
+        drawGrid, drawHoverIndicator, drawPath, drawTile, prepare
     } from "#lib/engine/render/draw.ts";
     import { gameManager } from "#lib/engine/state/game-manager.svelte.ts";
     import type { Game } from "#lib/engine/state/game.svelte.ts";
+    import { AnimatedTile } from "#lib/engine/tile/animated_tile.ts";
 
     
     let {
@@ -45,6 +47,8 @@
         let zoneProgress = 0;
         let lastT: number | undefined;
         let frame: number;
+        let indicatorIndex = 0;
+        let indicatorElapsed = 0;
 
         const render = (t: number) => {
             prepare(ctx, canvasRef);
@@ -56,15 +60,20 @@
             }
             drawGrid(ctx, g.board[0].length, g.board.length);
 
-            if (tool && hovered) {
-                drawCellOutline(ctx, hovered.x, hovered.y, g.canBuild(tool, hovered.x, hovered.y) ? "#fff" : "#c20202");
-            }
-
-            for (const fear of g.fears) drawFear(ctx, characterSheet, fear.fear, fear.pos.x, fear.pos.y, t);
             for (const carrot of g.carrots) drawCharacter(ctx, characterSheet, 4, carrot.pos.x, carrot.pos.y, t);
+
+            for (const fear of g.fears) {
+                drawCharacter(ctx, characterSheet, FEAR_ROWS[fear.fear], fear.pos.x, fear.pos.y, t);
+            }
 
             const dt = lastT === undefined ? 0 : t - lastT;
             lastT = t;
+
+            indicatorElapsed += dt;
+            if (indicatorElapsed >= 800) {
+                indicatorElapsed %= 800;
+                indicatorIndex = indicatorIndex === 0 ? 1 : 0;
+            }
 
             const hoveredFear = hovered ? g.fearAt(hovered.x, hovered.y) : undefined;
             if (hoveredFear && hoveredFear !== zoneFear) {
@@ -88,8 +97,12 @@
 
             const a = displayPos(g.bunny_a, t);
             const b = displayPos(g.bunny_b, t);
-            drawCharacter(ctx, characterSheet, 0, a.x, a.y, t, g.bunny_a.facing === "left");
-            drawCharacter(ctx, characterSheet, 1, b.x, b.y, t, g.bunny_b.facing === "left");
+
+            const a_afraid = g.bunny_a.isAfraid(game);
+            const b_afraid = g.bunny_b.isAfraid(game);
+
+            drawCharacter(ctx, characterSheet, 0, a.x, a.y, t, g.bunny_a.facing === "left", a_afraid ? 2 : undefined);
+            drawCharacter(ctx, characterSheet, 1, b.x, b.y, t, g.bunny_b.facing === "left", b_afraid ? 2 : undefined);
 
             if (g.status === "won") {
                 drawCharacter(ctx, characterSheet, 2, (a.x + b.x) / 2, (a.y + b.y) / 2, t);
@@ -100,7 +113,39 @@
                 if (g.bunny_b.isAfraid(g)) drawAfraid(ctx, b.x, b.y);
             }
 
-            if (drag) drawPath(ctx, indicatorSheet, drag.path);
+            if (hovered) {
+                const hoveredCell = game.board[hovered.y][hovered.x];
+                const iProps: [number, HTMLImageElement, number, number, number, number] 
+                    = [indicatorIndex, indicatorSheet, hovered.x, hovered.y, game.board[0].length, game.board.length]
+
+                const isBuilt = hoveredCell.name === "bridge" || hoveredCell.name === "built-wall";
+
+                const draw = (type: HoverIndicatorType) => drawHoverIndicator(ctx, type, ...iProps);
+
+                if (drag) { 
+                    drawPath(ctx, indicatorSheet, drag.path); 
+                } else if (!tool && !isBuilt) {
+                    if (hoveredCell.isPassable)
+                        draw("normal");
+                    else
+                        draw("bad")
+                } else if (tool === "bridge") {
+                    if (game.canBuild("bridge", hovered.x, hovered.y))
+                        draw("build");
+                    else 
+                        draw("bad")
+                } else if (tool === "wall") {
+                    if (game.canBuild("wall", hovered.x, hovered.y))
+                        draw("build");
+                    else
+                        draw("bad")
+                } else if (tool === "break" && (hoveredCell.name === "bridge" || hoveredCell.name === "built-wall")) {
+                    draw("bad")
+                } else if (isBuilt) {
+                    drawHoverIndicator(ctx, "hovering_build", ...iProps);
+                }
+        }
+            
 
             frame = requestAnimationFrame(render);
         };

@@ -37,7 +37,7 @@
 
 </script>
 
-<WinText won={gameManager.canAdvance}/>
+<WinText won={gameManager.canAdvance} next={onNext}/>
 
 <header class="title-carrot">
 
@@ -87,9 +87,6 @@
 
     <div class="actions">
         <button class="btn danger" onclick={onReset}>reset</button>
-        {#if canAdvance}
-            <button class="btn active" onclick={onNext}>next level</button>
-        {/if}
     </div>
 </header>
 

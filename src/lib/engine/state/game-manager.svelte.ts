@@ -1,4 +1,5 @@
 import { STEP_MS, TILE_SIZE, sleep } from "../global/consts";
+import { soundManager } from "../global/sound.svelte";
 import type { BuildTool, BunnyId, LevelData, Position } from "../global/types";
 import { Game } from "./game.svelte";
 
@@ -16,8 +17,9 @@ export class GameManager {
     public gameEl = $state<HTMLCanvasElement>();
     public tileDisplaySize = $state(TILE_SIZE);
 
-    onPlay() {
-        this.game?.onPlay();
+    onInteract() {
+        soundManager.onInteract();
+        soundManager.play("bgm_evening_song_waapp.mp3");
     }
 
     updateTileDisplaySize() {

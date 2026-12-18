@@ -3,6 +3,7 @@ export type Move = -1 | 0 | 1
 
 export type GameStatus = "playing" | "won" | "menu"
 
+export type HoverIndicatorType = "normal" | "bad" | "build" | "hovering_build"
 export type EntityType = "bunny_a" | "bunny_b" | "carrot" | "bees" | "bird"
 export type BunnyId = "bunny_a" | "bunny_b"
 export type FearType = "bees" | "bird"

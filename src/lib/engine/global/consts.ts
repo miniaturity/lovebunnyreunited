@@ -26,6 +26,7 @@ export const BUNNY_FEARS: Record<BunnyId, readonly FearType[]> = {
     bunny_b: ["bird"]
 };
 
+
 export const TILE_SIZE = 16;
 export const BOARD_BORDER = 2;
 export const MIN_BOARD_SIZE = 3;
