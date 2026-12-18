@@ -4,6 +4,7 @@ import { BunnyEntity, CarrotEntity, FearEntity } from "../entity/entity";
 import { mapToBoard } from "../tile/board";
 import { Bridge, BuiltWall } from "../tile/built_tile";
 import type { Tile } from "../tile/tile";
+import { soundManager } from "../global/sound.svelte";
 
 const offset = (p: Position): Position => ({ x: p.x + BOARD_BORDER, y: p.y + BOARD_BORDER });
 
@@ -20,6 +21,7 @@ export class Game {
     public readonly bunny_b: BunnyEntity;
     public readonly fears: FearEntity[];
     public readonly totalCarrots: number;
+    
 
     constructor(public readonly level: LevelData) {
         this.board = mapToBoard(level.board);
@@ -32,6 +34,13 @@ export class Game {
 
         this.collectAt(this.bunny_a);
         this.collectAt(this.bunny_b);
+        
+        soundManager.registerAll(["bgm_evening_song_waapp.mp3"]);
+
+    }
+    
+    public onPlay() {
+        soundManager.play("bgm_evening_song_waapp.mp3");
     }
 
     public bunny(id: BunnyId) {
@@ -137,7 +146,8 @@ export class Game {
 
     private checkWin() {
         const { bunny_a: a, bunny_b: b } = this;
+        const isAfraid = a.isAfraid(this) || b.isAfraid(this);
         const adjacent = Math.abs(a.pos.x - b.pos.x) + Math.abs(a.pos.y - b.pos.y) === 1;
-        if (adjacent && this.carrots.length === 0) this.status = "won";
+        if (adjacent && this.carrots.length === 0 && !isAfraid) this.status = "won";
     }
 }

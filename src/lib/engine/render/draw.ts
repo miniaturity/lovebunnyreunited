@@ -3,6 +3,15 @@ import type { FearType, Position, SpriteResult } from "../global/types";
 import type { Game } from "../state/game.svelte";
 import type { Tile } from "../tile/tile";
 
+const ZONE_EDGE_PX = 0.5;
+const ZONE_FILL_ALPHA = 0.25;
+const ZONE_COLOR = "#c20202";
+
+const easeOutCubic = (p: number) => 1 - Math.pow(1 - p, 3);
+
+const INDICATOR_MAIN = 0;
+const INDICATOR_AUX = 1;
+
 export const SCALE = 4;
 const IDLE_FRAME_MS = 400;
 
@@ -74,6 +83,60 @@ export function drawCharacter(
     ctx.restore();
 }
 
+export function drawFearZone(
+    ctx: CanvasRenderingContext2D,
+    zone: Map<number, number>,
+    cols: number,
+    radius: number,
+    progress: number,
+    bounds: { x: number; y: number; w: number; h: number }
+) {
+    if (progress <= 0) return;
+
+    const T = TILE_SIZE;
+    const w = ZONE_EDGE_PX;
+    const reach = easeOutCubic(Math.min(1, progress)) * (radius + 1);
+
+    const alphaAt = (x: number, y: number) => {
+        if (x < 0 || x >= cols) return 0;
+        const d = zone.get(y * cols + x);
+        return d === undefined ? 0 : Math.min(1, Math.max(0, reach - d));
+    };
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bounds.x * T, bounds.y * T, bounds.w * T, bounds.h * T);
+    ctx.clip();
+
+    ctx.fillStyle = ZONE_COLOR;
+
+    for (const k of zone.keys()) {
+        const x = k % cols;
+        const y = Math.floor(k / cols);
+        const a = alphaAt(x, y);
+        if (a <= 0) continue;
+
+        const px = x * T;
+        const py = y * T;
+
+        ctx.globalAlpha = a * ZONE_FILL_ALPHA;
+        ctx.fillRect(px, py, T, T);
+
+        const edge = (nx: number, ny: number) => Math.max(0, a - alphaAt(nx, ny));
+
+        let e = edge(x, y - 1);
+        if (e > 0) { ctx.globalAlpha = e; ctx.fillRect(px, py, T, w); }
+        e = edge(x, y + 1);
+        if (e > 0) { ctx.globalAlpha = e; ctx.fillRect(px, py + T - w, T, w); }
+        e = edge(x - 1, y);
+        if (e > 0) { ctx.globalAlpha = e; ctx.fillRect(px, py, w, T); }
+        e = edge(x + 1, y);
+        if (e > 0) { ctx.globalAlpha = e; ctx.fillRect(px + T - w, py, w, T); }
+    }
+
+    ctx.restore(); 
+}
+
 export function drawFear(
     ctx: CanvasRenderingContext2D,
     sheet: HTMLImageElement,
@@ -107,21 +170,33 @@ export function drawCellOutline(ctx: CanvasRenderingContext2D, x: number, y: num
     ctx.strokeRect(x * TILE_SIZE + 1, y * TILE_SIZE + 1, TILE_SIZE - 2, TILE_SIZE - 2);
 }
 
-export function drawPath(ctx: CanvasRenderingContext2D, path: Position[]) {
-    const center = (p: Position) => ({ x: p.x * TILE_SIZE + TILE_SIZE / 2, y: p.y * TILE_SIZE + TILE_SIZE / 2 });
-    const square = (x: number, y: number, half: number) => {
-        ctx.fillRect(x - half, y - half, half * 2, half * 2);
-        ctx.strokeRect(x - half, y - half, half * 2, half * 2);
-    };
+function drawIndicator(
+    ctx: CanvasRenderingContext2D,
+    sheet: HTMLImageElement,
+    index: number,
+    tileX: number,
+    tileY: number
+) {
+    ctx.drawImage(
+        sheet,
+        index * TILE_SIZE, 0, TILE_SIZE, TILE_SIZE,
+        Math.round(tileX * TILE_SIZE), Math.round(tileY * TILE_SIZE), TILE_SIZE, TILE_SIZE
+    );
+}
 
-    ctx.fillStyle = "#fff";
-    ctx.lineWidth = 0.5;
+export function drawPath(
+    ctx: CanvasRenderingContext2D, 
+    indicatorSheet: HTMLImageElement,
+    path: Position[]
+) {
+    ctx.imageSmoothingEnabled = false;
 
     for (let i = 0; i < path.length - 1; i++) {
-        const from = center(path[i]);
-        const to = center(path[i + 1]);
-        square((from.x + to.x) / 2, (from.y + to.y) / 2, 0.9);
-        square(to.x, to.y, 1.8);
+        const from = path[i];
+        const to = path[i + 1];
+
+        drawIndicator(ctx, indicatorSheet, INDICATOR_AUX, (from.x + to.x) / 2, (from.y + to.y) / 2);
+        drawIndicator(ctx, indicatorSheet, INDICATOR_MAIN, to.x, to.y);
     }
 }
 

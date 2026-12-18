@@ -10,11 +10,6 @@ export class Water extends RuleTile {
         this.isPassable = false;
         this.defaultSprite = [{ x: 2, y: 0 }];
 
-        // Rules are ordered most-specific -> least-specific: the first match wins.
-        // Corners must come before edges, otherwise a corner tile would match an
-        // edge rule first. Pattern indices are [N, NE, E, SE, S, SW, W, NW] where
-        // 1 = neighbour is water (same tile), 0 = neighbour is NOT water (land /
-        // out-of-bounds), null = don't care.
         this.rules = [
             {
                 // solid: completely surrounded by ground,
@@ -198,10 +193,7 @@ export class Water extends RuleTile {
                 initRotation: 270
             },
             {
-                // vertical shoreline: land to the north, open water to the south.
-                // rotations produce the south-facing (bottom) shoreline as well.
-                // As above, requiring the opposite side to be water prevents the
-                // outer map border from converting into a shoreline.
+                // vertical shoreline
                 pattern: [0, null, null, null, 1, null, null, null],
                 sprite: [
                     { x: 0, y: 0 },
@@ -209,10 +201,6 @@ export class Water extends RuleTile {
                 ],
             },
             {
-                // horizontal shoreline: land to the east, open water to the west.
-                // mirrorX flips it to also draw the west-facing (left) shoreline.
-                // Requiring the opposite side to be water keeps the map border
-                // (where out-of-bounds counts as land) from becoming a beach.
                 pattern: [null, null, 0, null, null, null, 1, null],
                 sprite: [
                     { x: 8, y: 0 },

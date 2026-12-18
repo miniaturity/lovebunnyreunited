@@ -1,10 +1,15 @@
 <script lang="ts">
-    import { gameManager as gm } from "#lib/engine/state/game-manager.svelte.ts";
+    import { gameManager, gameManager as gm } from "#lib/engine/state/game-manager.svelte.ts";
     import type { Sheets } from "#lib/engine/render/sheets.ts";
     import Board from "#lib/components/board/board.svelte";
     import Hud from "#lib/components/game/hud.svelte";
+    import { onMount } from "svelte";
 
     let { sheets }: { sheets: Sheets } = $props();
+
+    onMount(() => {
+        gameManager.onPlay();
+    });
 </script>
 
 {#if gm.game}
@@ -23,6 +28,7 @@
         <Board
             game={gm.game}
             tileSheet={sheets.tiles}
+            indicatorSheet={sheets.indicators}
             characterSheet={sheets.characters}
             tool={gm.tool}
             onMove={(id, path) => gm.moveAlong(id, path)}

@@ -16,6 +16,10 @@ export class GameManager {
     public gameEl = $state<HTMLCanvasElement>();
     public tileDisplaySize = $state(TILE_SIZE);
 
+    onPlay() {
+        this.game?.onPlay();
+    }
+
     updateTileDisplaySize() {
         if (!this.gameEl || !this.game) { 
             console.error(!this.gameEl ? "gameEl doesnt exist" : "game doesn't exist");

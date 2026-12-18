@@ -36,4 +36,8 @@ export const TWEEN_MS = 140;
 
 export const WAVE_COUNT = 24;
 
+export const FEAR_RADIUS = 3;
+export const FEAR_SPREAD_MS = 450;
+export const FEAR_RETRACT_MS = 200; 
+
 export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

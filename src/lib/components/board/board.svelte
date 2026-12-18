@@ -1,23 +1,27 @@
 <script lang="ts">
-    import { TILE_SIZE } from "#lib/engine/global/consts.ts";
+    import { FEAR_RADIUS, FEAR_RETRACT_MS, FEAR_SPREAD_MS, TILE_SIZE, BOARD_BORDER } from "#lib/engine/global/consts.ts";
+    import type { FearEntity } from "#lib/engine/entity/entity.ts";    
     import type { BuildTool, BunnyId, Position } from "#lib/engine/global/types.ts";
     import {
-        SCALE, createTweener, drawAfraid, drawCellOutline, drawCharacter, drawFear,
+        SCALE, createTweener, drawAfraid, drawCellOutline, drawCharacter, drawFear, drawFearZone,
         drawGrid, drawPath, drawTile, prepare
     } from "#lib/engine/render/draw.ts";
     import { gameManager } from "#lib/engine/state/game-manager.svelte.ts";
     import type { Game } from "#lib/engine/state/game.svelte.ts";
 
+    
     let {
         game,
         tileSheet,
         characterSheet,
+        indicatorSheet,
         tool,
         onMove,
         onBuild
     }: {
         game: Game;
         tileSheet: HTMLImageElement;
+        indicatorSheet: HTMLImageElement;
         characterSheet: HTMLImageElement;
         tool: BuildTool | null;
         onMove: (id: BunnyId, path: Position[]) => void;
@@ -37,6 +41,9 @@
         if (!ctx) return;
 
         const displayPos = createTweener();
+        let zoneFear: FearEntity | undefined;
+        let zoneProgress = 0;
+        let lastT: number | undefined;
         let frame: number;
 
         const render = (t: number) => {
@@ -56,6 +63,29 @@
             for (const fear of g.fears) drawFear(ctx, characterSheet, fear.fear, fear.pos.x, fear.pos.y, t);
             for (const carrot of g.carrots) drawCharacter(ctx, characterSheet, 4, carrot.pos.x, carrot.pos.y, t);
 
+            const dt = lastT === undefined ? 0 : t - lastT;
+            lastT = t;
+
+            const hoveredFear = hovered ? g.fearAt(hovered.x, hovered.y) : undefined;
+            if (hoveredFear && hoveredFear !== zoneFear) {
+                zoneFear = hoveredFear;
+                zoneProgress = 0;
+            }
+
+            if (hoveredFear) zoneProgress = Math.min(1, zoneProgress + dt / FEAR_SPREAD_MS);
+            else zoneProgress = Math.max(0, zoneProgress - dt / FEAR_RETRACT_MS);
+
+            if (zoneFear && zoneProgress > 0) {
+                drawFearZone(ctx, zoneFear.zone(g), g.board[0].length, FEAR_RADIUS, zoneProgress, {
+                    x: BOARD_BORDER,
+                    y: BOARD_BORDER,
+                    w: g.level.board[0].length,
+                    h: g.level.board.length
+                });
+            } else if (!hoveredFear) {
+                zoneFear = undefined;
+            }
+
             const a = displayPos(g.bunny_a, t);
             const b = displayPos(g.bunny_b, t);
             drawCharacter(ctx, characterSheet, 0, a.x, a.y, t, g.bunny_a.facing === "left");
@@ -70,7 +100,7 @@
                 if (g.bunny_b.isAfraid(g)) drawAfraid(ctx, b.x, b.y);
             }
 
-            if (drag) drawPath(ctx, drag.path);
+            if (drag) drawPath(ctx, indicatorSheet, drag.path);
 
             frame = requestAnimationFrame(render);
         };
@@ -116,11 +146,15 @@
         const prev = path[path.length - 2];
         if (prev && prev.x === cell.x && prev.y === cell.y) {
             path.pop();
-        } else if (game.isPassable(cell.x, cell.y)) {
+            return;
+        }
+
+        if (path.some((p) => p.x === cell.x && p.y === cell.y)) return;
+
+        if (game.isPassable(cell.x, cell.y)) {
             path.push(cell);
         }
     }
-
     function handlePointerUp() {
         if (drag && drag.path.length > 1) {
             onMove(drag.id, drag.path.slice(1).map((p) => ({ x: p.x, y: p.y })));

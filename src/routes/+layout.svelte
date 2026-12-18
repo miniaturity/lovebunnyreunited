@@ -33,6 +33,11 @@
 		src: url("#lib/assets/fonts/Halogen.ttf");
 	}
 
+	@font-face {
+		font-family: "Dico";
+		src: url("#lib/assets/fonts/Dico.ttf");
+	}
+
 	:global(*) {
 		font-family: "Halogen";
 	}

@@ -4,6 +4,7 @@
     import type { Game } from "#lib/engine/state/game.svelte.ts";
     import carrot_start from "#lib/assets/images/carrot-start.png";
     import carrot_end from "#lib/assets/images/carrot-end.png";
+    import WinText from "./winText.svelte";
 
 
     let {
@@ -35,6 +36,8 @@
     const locked = $derived(game.busy || game.status !== "playing");
 
 </script>
+
+<WinText won={gameManager.canAdvance}/>
 
 <header class="title-carrot">
 
@@ -89,10 +92,6 @@
         {/if}
     </div>
 </header>
-
-{#if game.status === "won"}
-    <div class="win">{hasNext ? "reunited!" : "reunited! that was the last level."}</div>
-{/if}
 
 <style lang="scss">
     .title-carrot {
@@ -159,19 +158,6 @@
     .tools, .actions {
         display: flex;
         gap: 8px;
-    }
-
-    .win {
-        position: absolute;
-        top: 72px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 6px 14px;
-        font-size: 1.4rem;
-        color: #fff;
-        background: var(--carrot-orange);
-        box-shadow: 2px 2px #000;
-        pointer-events: none;
     }
 
 
