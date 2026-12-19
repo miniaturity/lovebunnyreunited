@@ -143,9 +143,9 @@ export function drawFearZone(
 
 export function drawAfraid(ctx: CanvasRenderingContext2D, x: number, y: number) {
     ctx.fillStyle = "#c20202";
-    ctx.font = "bold 8px monospace";
+    ctx.font = "bold 12px \"Dico\"";
     ctx.textAlign = "center";
-    ctx.fillText("!", x * TILE_SIZE + TILE_SIZE / 2, y * TILE_SIZE + 2);
+    ctx.fillText("!", x * TILE_SIZE + TILE_SIZE / 2, y * TILE_SIZE + 12);
 }
 
 const HOVER_INDICATOR_REGISTRY: Record<HoverIndicatorType, number> = {

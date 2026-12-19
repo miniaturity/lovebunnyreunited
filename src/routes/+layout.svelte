@@ -40,6 +40,7 @@
 
 	:global(*) {
 		font-family: "Halogen";
+		box-sizing: border-box;
 	}
 
 	:global(button) {

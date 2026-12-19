@@ -108,27 +108,39 @@
                 drawCharacter(ctx, characterSheet, 2, (a.x + b.x) / 2, (a.y + b.y) / 2, t);
             }
 
-            if (g.status === "playing") {
+            if (g.status === "playing" && zoneProgress > 0.5) {
                 if (g.bunny_a.isAfraid(g)) drawAfraid(ctx, a.x, a.y);
                 if (g.bunny_b.isAfraid(g)) drawAfraid(ctx, b.x, b.y);
             }
 
             if (hovered) {
+                const samePos = (a: Position, b: Position) => a.x === b.x && a.y === b.y
+
                 const hoveredCell = game.board[hovered.y][hovered.x];
                 const iProps: [number, HTMLImageElement, number, number, number, number] 
                     = [indicatorIndex, indicatorSheet, hovered.x, hovered.y, game.board[0].length, game.board.length]
 
                 const isBuilt = hoveredCell.name === "bridge" || hoveredCell.name === "built-wall";
+                
+                const hoveringBunny_a = samePos(hovered, g.bunny_a.pos);
+                const hoveringBunny_b = samePos(hovered, g.bunny_b.pos);
+                const hoveringBunny = hoveringBunny_a || hoveringBunny_b;
+                const hoveredBunny = hoveringBunny && hoveringBunny_a ? g.bunny_a : g.bunny_b;
 
                 const draw = (type: HoverIndicatorType) => drawHoverIndicator(ctx, type, ...iProps);
 
                 if (drag) { 
                     drawPath(ctx, indicatorSheet, drag.path); 
-                } else if (!tool && !isBuilt) {
+                } else if (!tool && !isBuilt && !hoveringBunny) {
                     if (hoveredCell.isPassable)
                         draw("normal");
                     else
-                        draw("bad")
+                        draw("bad");
+                } else if (hoveringBunny) {
+                    if (hoveredBunny.isAfraid(game))
+                        draw("bad");
+                    else
+                        draw("normal");
                 } else if (tool === "bridge") {
                     if (game.canBuild("bridge", hovered.x, hovered.y))
                         draw("build");

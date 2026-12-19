@@ -66,13 +66,5 @@ export interface LevelData {
     carrots: Position[];
     fears: FearPlacement[];
     materials: Materials;
-    dialogue?: DialogueTree;
 }
 
-export type DialogueEntry = "start";
-export type DialogueTree = Record<string, DialogueNode>;
-export interface DialogueNode {
-    id: string | DialogueEntry;
-    text: string;
-    next?: string;
-}

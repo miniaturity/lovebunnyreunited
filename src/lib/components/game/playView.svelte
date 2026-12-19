@@ -17,7 +17,7 @@
             onTool={(t) => gm.selectTool(t)}
             onReset={() => gm.reset()}
             onNext={() => gm.nextLevel()}
-            spriteSheet={sheets.tiles}
+            tileSheet={sheets.tiles}
             indicatorSheet={sheets.indicators}
         />
 

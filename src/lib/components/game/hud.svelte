@@ -7,6 +7,7 @@
     import WinText from "./winText.svelte";
     import WinScreen from "./winScreen.svelte";
     import { TILE_SIZE } from "#lib/engine/global/consts.ts";
+    import BuildTools from "./hud/buildTools.svelte";
     
 
     let {
@@ -16,7 +17,7 @@
         onTool,
         onReset,
         onNext,
-        spriteSheet,
+        tileSheet,
         indicatorSheet
     }: {
         game: Game;
@@ -25,7 +26,7 @@
         onTool: (tool: BuildTool) => void;
         onReset: () => void;
         onNext: () => void;
-        spriteSheet: HTMLImageElement;
+        tileSheet: HTMLImageElement;
         indicatorSheet: HTMLImageElement;
     } = $props();
 
@@ -93,23 +94,7 @@
 <header class="hud">
 
     {#if hasMaterials}
-        <div class="tools">
-            {#each tools as t (t.id)}
-                <button
-                    class="tool btn"
-                    class:active={tool === t.id}
-                    disabled={locked || t.count === 0}
-                    onclick={() => onTool(t.id)}
-                >
-                    <div class="icon" style={iconStyle(spriteSheet, tool_sprites[t.id])}>
-
-                    </div>
-                    <div>
-                        {t.id}{t.count !== undefined ? ` ×${t.count}` : ""}
-                    </div>
-                </button>
-            {/each}
-        </div>
+        <BuildTools {game} {tool} {onTool} {tileSheet} {indicatorSheet}/>
     {/if}
 
     <div class="actions">
@@ -177,37 +162,13 @@
         top: 0; left: 0;
         pointer-events: none;
     }
-
-
-    .tools, .actions {
-        display: flex;
-        gap: 8px;
-    }
-
+    
     .btn {
         cursor: pointer;
         font-size: 1.25rem;
     }
 
-    .tools {
-        position: absolute;
-        left: 1.5%;
-        top: 50%;
-        transform: translateY(-50%);
-
-        display: flex;
-        flex-direction: column;
-    }
-
-    .tool {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: .5rem;
-        padding: .5rem;
-    }
-
+  
 
     @keyframes letterfloat_title {
         0% {
