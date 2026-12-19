@@ -56,7 +56,11 @@ export class GameManager {
     }
 
     nextLevel() {
-        if (this.canAdvance) this.startLevel(this.level + 1);
+        if (this.canAdvance) {
+            if (this.game) 
+                this.total_moves += this.game?.moves;
+            this.startLevel(this.level + 1); 
+        }
     }
 
     selectTool(tool: BuildTool) {

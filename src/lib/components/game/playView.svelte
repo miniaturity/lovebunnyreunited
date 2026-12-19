@@ -14,11 +14,11 @@
             game={gm.game}
             label={`${gm.level + 1}/${gm.levels.length} - ${gm.game.level.title}`}
             tool={gm.tool}
-            canAdvance={!!gm.canAdvance}
-            hasNext={gm.hasNext}
             onTool={(t) => gm.selectTool(t)}
             onReset={() => gm.reset()}
             onNext={() => gm.nextLevel()}
+            spriteSheet={sheets.tiles}
+            indicatorSheet={sheets.indicators}
         />
 
         <Board

@@ -155,4 +155,8 @@ export class Game {
     private onWin() {
         soundManager.play("sfx/win.mp3");
     }
+
+    public getStats() {
+        return this.moves;
+    }
 }

@@ -1,30 +1,32 @@
 <script lang="ts">
-    import type { BuildTool } from "#lib/engine/global/types.ts";
+    import type { BuildTool, Position } from "#lib/engine/global/types.ts";
     import { gameManager } from "#lib/engine/state/game-manager.svelte.ts";
     import type { Game } from "#lib/engine/state/game.svelte.ts";
     import carrot_start from "#lib/assets/images/carrot-start.png";
     import carrot_end from "#lib/assets/images/carrot-end.png";
     import WinText from "./winText.svelte";
-
+    import WinScreen from "./winScreen.svelte";
+    import { TILE_SIZE } from "#lib/engine/global/consts.ts";
+    
 
     let {
         game,
         label,
         tool,
-        canAdvance,
-        hasNext,
         onTool,
         onReset,
-        onNext
+        onNext,
+        spriteSheet,
+        indicatorSheet
     }: {
         game: Game;
         label: string;
         tool: BuildTool | null;
-        canAdvance: boolean;
-        hasNext: boolean;
         onTool: (tool: BuildTool) => void;
         onReset: () => void;
         onNext: () => void;
+        spriteSheet: HTMLImageElement;
+        indicatorSheet: HTMLImageElement;
     } = $props();
 
     const tools = $derived<{ id: BuildTool; count?: number }[]>([
@@ -32,12 +34,32 @@
         { id: "wall", count: game.materials.walls },
         { id: "break" }
     ]);
+
+    const tool_sprites: Record<BuildTool, Position> = {
+        "break": { x: 0, y: 2 },
+        "bridge": { x: 0, y: 5 },
+        "wall": { x: 2, y: 3 }
+    }
+
     const hasMaterials = $derived(game.level.materials.bridges + game.level.materials.walls > 0);
     const locked = $derived(game.busy || game.status !== "playing");
 
+    const ICON_SCALE = 2;
+
+    function iconStyle(img: HTMLImageElement, sprite: Position) {
+        const cell = TILE_SIZE * ICON_SCALE;
+        return `
+            background-image: url(${img.src});
+            background-position: -${sprite.x * cell}px -${sprite.y * cell}px;
+            background-size: ${img.naturalWidth * ICON_SCALE}px ${img.naturalHeight * ICON_SCALE}px;
+            width: ${cell}px; height: ${cell}px;
+        `;
+    }
 </script>
 
 <WinText won={gameManager.canAdvance} next={onNext}/>
+<WinScreen finished={!gameManager.canAdvance && gameManager.game?.status === "won"} moves={gameManager.total_moves}/>
+
 
 <header class="title-carrot">
 
@@ -74,12 +96,17 @@
         <div class="tools">
             {#each tools as t (t.id)}
                 <button
-                    class="btn"
+                    class="tool btn"
                     class:active={tool === t.id}
                     disabled={locked || t.count === 0}
                     onclick={() => onTool(t.id)}
                 >
-                    {t.id}{t.count !== undefined ? ` ×${t.count}` : ""}
+                    <div class="icon" style={iconStyle(spriteSheet, tool_sprites[t.id])}>
+
+                    </div>
+                    <div>
+                        {t.id}{t.count !== undefined ? ` ×${t.count}` : ""}
+                    </div>
                 </button>
             {/each}
         </div>
@@ -155,6 +182,30 @@
     .tools, .actions {
         display: flex;
         gap: 8px;
+    }
+
+    .btn {
+        cursor: pointer;
+        font-size: 1.25rem;
+    }
+
+    .tools {
+        position: absolute;
+        left: 1.5%;
+        top: 50%;
+        transform: translateY(-50%);
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tool {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        padding: .5rem;
     }
 
 
