@@ -144,7 +144,7 @@
                 } else if (isBuilt) {
                     drawHoverIndicator(ctx, "hovering_build", ...iProps);
                 }
-        }
+            }
             
 
             frame = requestAnimationFrame(render);

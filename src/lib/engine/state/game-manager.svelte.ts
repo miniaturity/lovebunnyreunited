@@ -17,9 +17,15 @@ export class GameManager {
     public gameEl = $state<HTMLCanvasElement>();
     public tileDisplaySize = $state(TILE_SIZE);
 
+    public total_moves = $state<number>(0);
+
     onInteract() {
         soundManager.onInteract();
-        soundManager.play("bgm_evening_song_waapp.mp3");
+        soundManager.playLoop("music/bgm_evening_song_waapp.mp3");
+    }
+
+    onWin(game: Game) {
+        this.total_moves += game.moves;
     }
 
     updateTileDisplaySize() {

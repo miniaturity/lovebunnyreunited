@@ -17,14 +17,21 @@
     const HISTORY_LIMIT = 50;
 
     function restoreDraft(): LevelData {
-        try {
-            const saved = localStorage.getItem(DRAFT_KEY);
-            if (saved) return parseLevel(saved);
-        } catch {
-            localStorage.removeItem(DRAFT_KEY);
+        if (typeof localStorage !== "undefined") {
+            try {
+                const saved = localStorage.getItem(DRAFT_KEY);
+                if (saved) return parseLevel(saved);
+            } catch {
+                try {
+                    localStorage.removeItem?.(DRAFT_KEY);
+                } catch {
+                    // Hi
+                }
+            }
         }
         return emptyLevel(8, 8);
     }
+
 
     let level = $state<LevelData>(restoreDraft());
     let tool = $state<EditorTool>(1);

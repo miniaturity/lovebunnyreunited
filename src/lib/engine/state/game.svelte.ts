@@ -1,4 +1,4 @@
-import { BOARD_BORDER } from "../global/consts";
+import { ALL_SOUNDS, BOARD_BORDER } from "../global/consts";
 import type { BuildTool, BunnyId, GameStatus, LevelData, Materials, Position } from "../global/types";
 import { BunnyEntity, CarrotEntity, FearEntity } from "../entity/entity";
 import { mapToBoard } from "../tile/board";
@@ -35,13 +35,10 @@ export class Game {
         this.collectAt(this.bunny_a);
         this.collectAt(this.bunny_b);
         
-        soundManager.registerAll(["bgm_evening_song_waapp.mp3"]);
+        soundManager.registerAll(ALL_SOUNDS);
 
     }
-    
-    public onPlay() {
-        
-    }
+
 
     public bunny(id: BunnyId) {
         return id === "bunny_a" ? this.bunny_a : this.bunny_b;
@@ -83,6 +80,7 @@ export class Game {
         if (index === -1) return;
         this.carrots.splice(index, 1);
         this.collected++;
+        soundManager.play("sfx/eat.mp3");
     }
 
     public tryStep(bunny: BunnyEntity, d: Position): boolean {
@@ -148,6 +146,13 @@ export class Game {
         const { bunny_a: a, bunny_b: b } = this;
         const isAfraid = a.isAfraid(this) || b.isAfraid(this);
         const adjacent = Math.abs(a.pos.x - b.pos.x) + Math.abs(a.pos.y - b.pos.y) === 1;
-        if (adjacent && this.carrots.length === 0 && !isAfraid) this.status = "won";
+        if (adjacent && this.carrots.length === 0 && !isAfraid) { 
+            this.onWin();
+            this.status = "won"; 
+        }
+    }
+
+    private onWin() {
+        soundManager.play("sfx/win.mp3");
     }
 }

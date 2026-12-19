@@ -9,13 +9,27 @@
 </script>
 
 <button class={`title-screen ${interacted ? "away" : ""}`} {onclick}>
+
     <header>
-        bunniesin.love: reunited
+        {#each "bunniesin.love:" as char, i}
+            <span class="title-char" style={`--i: ${i}`}>
+                {char}
+            </span>
+        {/each}
+         
+        {#each "reunited" as char, i}
+            <span class="reunited" style={`--i: ${i}`}>{char}</span>
+        {/each}
     </header>
 
     <div class="subtitle">
         click anywhere to start!
     </div>
+    
+    <div class="creator">
+        by miniaturity, for taiyaki
+    </div>
+    
 </button>
 
 <style lang="scss">
@@ -46,7 +60,51 @@
 
     .subtitle {
         color: #fff;
-        font-size: 1.5rem;
+        font-size: 1.75rem;
+    }
+
+    .creator {
+        color: #fff;
+        font-size: 1.25rem;
+        opacity: 0.7;
+    }
+
+    .reunited {
+        --c-1: #fff;
+        --c-2: var(--l-carrot);
+
+        display: inline-block;
+        animation: letter 3s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 0.2s);
+    }
+
+    .title-char {
+        display: inline-block;
+        animation: letter_Float 2.5s ease-in-out infinite;
+        animation-delay: calc(var(--i) * 0.2s);
+    }
+
+    @keyframes letter {
+        0% {
+            color: var(--c-1);
+            transform: translateY(0px);
+        } 50% {
+            color: var(--c-2);
+            transform: translateY(8px);
+        } 100% {
+            color: Var(--c-1);
+            transform: translateY(0px);
+        }
+    }
+
+    @keyframes letter_Float {
+        0% {
+            transform: translateY(0px);
+        } 50% {
+            transform: translateY(2px);
+        } 100% {
+            transform: translateY(0px);
+        }
     }
 
     .away {
@@ -64,9 +122,11 @@
     @keyframes fade-out {
         from {
             opacity: 1;
+            pointer-events: none;
         } to {
             opacity: 0;
             display: none;
+            pointer-events: none;
         }
     }
 </style>

@@ -1,5 +1,11 @@
 import type { BunnyId, FearType, Move, MoveName, Position } from "./types";
 
+
+export const ALL_SOUNDS: string[] = [
+    "music/bgm_evening_song_waapp.mp3",
+    "sfx/win.mp3",
+    "sfx/eat.mp3"
+];
 export const MOVE_REGISTRY: Record<MoveName, { x: Move, y: Move }> = {
     "u": { x: 0, y: -1 },
     "d": { x: 0, y: 1 },
