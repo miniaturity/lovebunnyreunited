@@ -1,0 +1,83 @@
+{
+  "title": "the birds and the bees",
+  "board": [
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      4
+    ],
+    [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      5,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      4,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      4,
+      1,
+      1,
+      1,
+      1
+    ]
+  ],
+  "a": {
+    "x": 0,
+    "y": 0
+  },
+  "b": {
+    "x": 5,
+    "y": 5
+  },
+  "carrots": [],
+  "fears": [
+    {
+      "type": "bird",
+      "pos": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "type": "bees",
+      "pos": {
+        "x": 4,
+        "y": 3
+      }
+    }
+  ],
+  "materials": {
+    "bridges": 0,
+    "walls": 0
+  },
+  "dialogue": "brown bunny is afraid of birds.. poor bunny"
+}

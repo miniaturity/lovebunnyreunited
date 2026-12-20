@@ -46,7 +46,10 @@ export class FearEntity extends Entity {
     zone(game: Game): Map<number, number> {
         const cols = game.board[0]?.length ?? 0;
         const key = (x: number, y: number) => y * cols + x;
-        const blocks = (x: number, y: number) => game.board[y][x].blocksSight;
+
+        const tileBlocks = (x: number, y: number) => game.board[y][x].blocksSight;
+        const bunnyBlocks = (x: number, y: number) => !!game.bunnyAt(x, y);
+        const blocks = (x: number, y: number) => tileBlocks(x, y) || bunnyBlocks(x, y);
 
         const zone = new Map<number, number>([[key(this.pos.x, this.pos.y), 0]]);
         const queue: { x: number; y: number; d: number }[] = [{ ...this.pos, d: 0 }];
@@ -59,10 +62,13 @@ export class FearEntity extends Entity {
                 const nx = cur.x + o.x;
                 const ny = cur.y + o.y;
 
-                if (!game.inBounds(nx, ny) || zone.has(key(nx, ny)) || blocks(nx, ny)) continue;
+                if (!game.inBounds(nx, ny) || zone.has(key(nx, ny)) || tileBlocks(nx, ny)) continue;
                 if (o.x !== 0 && o.y !== 0 && (blocks(cur.x + o.x, cur.y) || blocks(cur.x, cur.y + o.y))) continue;
 
                 zone.set(key(nx, ny), cur.d + 1);
+
+                if (bunnyBlocks(nx, ny)) continue;
+
                 queue.push({ x: nx, y: ny, d: cur.d + 1 });
             }
         }

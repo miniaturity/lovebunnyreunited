@@ -115,6 +115,13 @@
 
             if (hovered) {
                 const samePos = (a: Position, b: Position) => a.x === b.x && a.y === b.y
+                const inBounds = (a: Position): boolean => {
+                    const inx = a.x >= BOARD_BORDER && a.x < game.board[0].length - BOARD_BORDER; 
+                    const iny = a.y >= BOARD_BORDER && a.y < game.board.length - BOARD_BORDER;
+                    return inx && iny;
+                };
+
+        
 
                 const hoveredCell = game.board[hovered.y][hovered.x];
                 const iProps: [number, HTMLImageElement, number, number, number, number] 
@@ -131,7 +138,7 @@
 
                 if (drag) { 
                     drawPath(ctx, indicatorSheet, drag.path); 
-                } else if (!tool && !isBuilt && !hoveringBunny) {
+                } else if (!tool && !isBuilt && !hoveringBunny && inBounds(hovered)) {
                     if (hoveredCell.isPassable)
                         draw("normal");
                     else

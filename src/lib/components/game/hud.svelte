@@ -8,6 +8,7 @@
     import WinScreen from "./winScreen.svelte";
     import { TILE_SIZE } from "#lib/engine/global/consts.ts";
     import BuildTools from "./hud/buildTools.svelte";
+    import { soundManager } from "#lib/engine/global/sound.svelte.ts";
     
 
     let {
@@ -99,6 +100,7 @@
 
     <div class="actions">
         <button class="btn danger" onclick={onReset}>reset</button>
+        <button class="btn mute" onclick={soundManager.toggleMute}>toggle mute</button>
     </div>
 </header>
 
@@ -166,7 +168,23 @@
     .btn {
         cursor: pointer;
         font-size: 1.25rem;
+        border: none;
+        outline: none;
+        padding: 4px;
+        margin: 4px;
+        box-shadow: 2px 2px 0px #000;
+
+        &:hover {
+            filter: brightness(1.2);
+        }
     }
+
+    .danger {
+        background-color: var(--reset-red);
+        color: #fff;
+    }
+
+
 
   
 

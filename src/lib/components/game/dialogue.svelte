@@ -49,7 +49,7 @@
         &::after {
             content: "";
             position: absolute;
-            left: 50%;
+            left: calc(50% - 5px);
             bottom: -10px;
 
             transform: translateX(-50%);
@@ -74,6 +74,14 @@
         } to {
             transform: scale(1);
             opacity: 1;
+        }
+    }
+
+    @media screen and (max-width: 767px) {
+        .dialogue-bunny {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
         }
     }
 </style>
