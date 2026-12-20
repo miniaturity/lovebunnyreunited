@@ -2,57 +2,64 @@
   "title": "bunny block",
   "board": [
     [
+      5,
       1,
       1,
       0,
       1,
-      1
-    ],
-    [
-      2,
-      1,
-      0,
-      2,
-      1
-    ],
-    [
-      1,
-      1,
-      0,
-      4,
       1
     ],
     [
       5,
       1,
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      1,
+      4
+    ],
+    [
+      5,
+      1,
+      1,
       0,
       4,
-      1
+      4
     ],
     [
+      1,
       1,
       1,
       0,
-      4,
-      1
+      1,
+      4
     ],
     [
       2,
+      1,
       1,
       0,
-      2,
-      1
+      1,
+      2
     ],
     [
       1,
       2,
+      1,
       0,
       1,
       1
     ]
   ],
   "a": {
-    "x": 0,
+    "x": 1,
     "y": 0
   },
   "b": {
@@ -67,9 +74,16 @@
   ],
   "fears": [
     {
+      "type": "bird",
+      "pos": {
+        "x": 0,
+        "y": 4
+      }
+    },
+    {
       "type": "bees",
       "pos": {
-        "x": 4,
+        "x": 5,
         "y": 3
       }
     }
@@ -78,5 +92,5 @@
     "bridges": 1,
     "walls": 0
   },
-  "dialogue": "bunnies can block each others fears!"
+  "dialogue": "bunnies can block each other's fears! the brown bunny is afraid of birds..."
 }

@@ -293,87 +293,101 @@ export const LEVELS: LevelData[] = [
         "dialogue": "wah! the white bunny is afraid of bees. use the walls to your advantage!"
     },
     {
-        "title": "bunny block",
-        "board": [
-            [
-            1,
-            1,
-            0,
-            1,
-            1
-            ],
-            [
-            2,
-            1,
-            0,
-            2,
-            1
-            ],
-            [
-            1,
-            1,
-            0,
-            4,
-            1
-            ],
-            [
-            5,
-            1,
-            0,
-            4,
-            1
-            ],
-            [
-            1,
-            1,
-            0,
-            4,
-            1
-            ],
-            [
-            2,
-            1,
-            0,
-            2,
-            1
-            ],
-            [
-            1,
-            2,
-            0,
-            1,
-            1
-            ]
-        ],
-        "a": {
-            "x": 0,
-            "y": 0
-        },
-        "b": {
-            "x": 4,
-            "y": 6
-        },
-        "carrots": [
-            {
-            "x": 1,
-            "y": 6
-            }
-        ],
-        "fears": [
-            {
-            "type": "bees",
-            "pos": {
-                "x": 4,
-                "y": 3
-            }
-            }
-        ],
-        "materials": {
-            "bridges": 1,
-            "walls": 0
-        },
-        "dialogue": "bunnies can block each others fears!"
+  "title": "bunny block",
+  "board": [
+    [
+      5,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      1,
+      4
+    ],
+    [
+      5,
+      1,
+      1,
+      0,
+      4,
+      4
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      4
+    ],
+    [
+      2,
+      1,
+      1,
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      1,
+      0,
+      1,
+      1
+    ]
+  ],
+  "a": {
+    "x": 1,
+    "y": 0
+  },
+  "b": {
+    "x": 4,
+    "y": 6
+  },
+  "carrots": [
+    {
+      "x": 1,
+      "y": 6
+    }
+  ],
+  "fears": [
+    {
+      "type": "bird",
+      "pos": {
+        "x": 0,
+        "y": 4
+      }
     },
+    {
+      "type": "bees",
+      "pos": {
+        "x": 5,
+        "y": 3
+      }
+    }
+  ],
+  "materials": {
+    "bridges": 1,
+    "walls": 0
+  },
+  "dialogue": "bunnies can block each other's fears! the brown bunny is afraid of birds..."
+},
     {
   "title": "the birds and the bees",
   "board": [
