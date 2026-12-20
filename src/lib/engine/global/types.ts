@@ -57,7 +57,6 @@ export interface FearPlacement {
     type: FearType;
     pos: Position;
 }
-
 export interface LevelData {
     title: string;
     board: number[][];
@@ -66,5 +65,5 @@ export interface LevelData {
     carrots: Position[];
     fears: FearPlacement[];
     materials: Materials;
+    dialogue?: string;
 }
-

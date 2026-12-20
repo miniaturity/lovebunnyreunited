@@ -45,7 +45,8 @@ export function cloneLevel(level: LevelData): LevelData {
         b: { ...level.b },
         carrots: level.carrots.map((c) => ({ ...c })),
         fears: level.fears.map((f) => ({ type: f.type, pos: { ...f.pos } })),
-        materials: { ...level.materials }
+        materials: { ...level.materials },
+        dialogue: level.dialogue,
     };
 }
 

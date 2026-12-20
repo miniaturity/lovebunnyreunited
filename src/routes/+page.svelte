@@ -55,7 +55,6 @@
     {#if sheets && gameManager.loaded && interacted}
         <PlayView {sheets} />
     {/if}
-    <a class="btn light editor-link" href="/editor">editor</a>
 </main>
 
 
@@ -81,11 +80,6 @@
         height: 100dvh;
     }
 
-    .editor-link {
-        position: absolute;
-        right: 12px;
-        bottom: 12px;
-    }
 
     .background {
         position: absolute;

@@ -14,7 +14,8 @@ export const LEVELS: LevelData[] = [
         b: { x: 4, y: 4 },
         carrots: [{ x: 2, y: 2 }],
         fears: [],
-        materials: { bridges: 0, walls: 0 }
+        materials: { bridges: 0, walls: 0 },
+        dialogue: "HIHIHIHHHIIHIHIHIH"
     },
     {
         title: "river",

@@ -124,6 +124,14 @@
         <label class="field">name
             <input type="text" maxlength="40" bind:value={level.title} />
         </label>
+        <label class="field">dialogue
+            <input
+                type="text"
+                placeholder="(none)"
+                value={level.dialogue ?? ""}
+                oninput={(e) => (level.dialogue = e.currentTarget.value || undefined)}
+            />
+        </label>
         <div class="row">
             <button class="btn light" disabled={!canUndo} onclick={onUndo}>undo</button>
             <button class="btn light" disabled={!canRedo} onclick={onRedo}>redo</button>

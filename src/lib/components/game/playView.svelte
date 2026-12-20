@@ -3,9 +3,9 @@
     import type { Sheets } from "#lib/engine/render/sheets.ts";
     import Board from "#lib/components/board/board.svelte";
     import Hud from "#lib/components/game/hud.svelte";
+    import Dialogue from "#lib/components/game/dialogue.svelte";
 
     let { sheets }: { sheets: Sheets } = $props();
-
 </script>
 
 {#if gm.game}
@@ -30,6 +30,8 @@
             onMove={(id, path) => gm.moveAlong(id, path)}
             onBuild={(t, x, y) => gm.build(t, x, y)}
         />
+
+        <Dialogue dialogue={gm.game.level.dialogue}/>
     </div>
 {/if}
 
