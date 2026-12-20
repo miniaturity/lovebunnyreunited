@@ -11,4 +11,7 @@ ai decleration: use AI for small debugging/testing features (mostly editor relat
 
 **made for taiyaki, with much love and little ai**
 
+credits: 
+* bgm - work at a pizza place (evening song)
+* sfx - pixabay
 
