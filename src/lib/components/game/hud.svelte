@@ -100,7 +100,9 @@
 
     <div class="actions">
         <button class="btn danger" onclick={onReset}>reset</button>
-        <button class="btn mute" onclick={soundManager.toggleMute}>toggle mute</button>
+        <button class="btn mute" onclick={() => soundManager.toggleMute()}>
+            {soundManager.muted ? "unmute" : "mute"}
+        </button>
     </div>
 </header>
 
@@ -182,6 +184,11 @@
     .danger {
         background-color: var(--reset-red);
         color: #fff;
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: row;
     }
 
 
